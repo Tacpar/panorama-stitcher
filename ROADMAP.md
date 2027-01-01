@@ -1,5 +1,15 @@
 # Roadmap
 
+This file lists proposed and active work. Proposed entries are candidates for later approval. Active entries are approved work in progress. A Proposed entry is not authorization to start work. Remove an item when its work is completed and accepted into `main`, and add its completion record to [COMPLETED.md](COMPLETED.md).
+
+## Active
+
+No active work.
+
+## Proposed
+
+The draft milestones and open questions below are proposals. None of them is approved work.
+
 > **DRAFT for discussion.** The owner has not made decisions for this project. Nothing here is scheduled, accepted, or tagged. The milestone grouping is a proposal and can be reordered or dropped. Anything not supported by the repository is a proposal or a question, not a requirement.
 
 The README calls this a panorama stitching application with a modular structure for images and video. From the code, the job appears to be: choose a folder of still images or a video file, build one panorama with OpenCV, show it, and save a JPEG. That reading is inferred. The repository does not name a user, a camera, or a definition of a good stitch.
@@ -8,7 +18,7 @@ The README calls this a panorama stitching application with a modular structure 
 
 ## Current state
 
-The repository is `stitcher.py`, a one-line `README.md`, `VERSION` (`0.1.0`), `CHANGELOG.md`, `AGENTS.md`, and this draft. There is no package, dependency file, test suite, CI, linter, `.gitignore`, license, or sample media. `stitcher.py` has no `__version__`. No git tag exists. The classes in the one file are the "modular structure" the README names.
+The documentation proposed by PR #1 is `VERSION` (`0.1.0`), `CHANGELOG.md`, `AGENTS.md`, `COMPLETED.md`, and this draft, alongside `stitcher.py` and the one-line `README.md` on `main`. There is no package, dependency file, test suite, CI, linter, `.gitignore`, license, or sample media. `stitcher.py` has no `__version__`. No git tag exists. The classes in the one file are the "modular structure" the README names.
 
 `python3 stitcher.py` does not reach `mainloop`. `PanoramaController` builds `UIManager` before it sets `root.controller`, and the Select Input button reads `root.controller` while the button is being created. A check on Python 3.12.3, Tk 8.6, OpenCV 5.1.0, NumPy 2.5.5, and Pillow 13.0.0 exited with status 1 and `AttributeError`. Those versions are the check, not a support matrix. The repository does not pin them. The status labels and the Preview, Stitch, and Save buttons are later in `create_widgets` and were not created.
 

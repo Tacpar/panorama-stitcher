@@ -1,13 +1,13 @@
 # Agent guide
 
-This file is the working agreement for any coding agent in this repository. Follow it on every change.
-
-**Contents**
+## Index
 
 | Section | What an agent finds there |
 | --- | --- |
+| [Core rules](#core-rules) | The shared Tacpar Standards 1.1.0 rules, task-scoped context, and approval by risk |
 | [Run](#run) | The start command, what it did when checked, and the libraries it imports |
 | [Branches, commits, and pull requests](#branches-commits-and-pull-requests) | No direct work on the default branch, branch prefixes, commit form, pull request rules |
+| [Change protocol](#change-protocol) | Where the shared change protocol is defined, and the project checks that apply |
 | [Where the code lives](#where-the-code-lives) | Walk through `stitcher.py`: classes, which settings actually run, and the startup failure |
 | [Testing](#testing) | No tests today, the command to use once they exist, and checks already supported by the code |
 | [Purpose](#purpose) | What the repository is, and what counts as a change to the picture |
@@ -15,6 +15,42 @@ This file is the working agreement for any coding agent in this repository. Foll
 | [Versioning](#versioning) | `VERSION`, the changelog, semver, and when a tag is allowed |
 | [Coding standards](#coding-standards) | Style already in `stitcher.py`, and constraints a change has to keep |
 | [Scope](#scope) | What a small fix does not drag in |
+
+This file is the working agreement for any coding agent in this repository. Follow it on every change.
+
+<!-- Tacpar Standards: 1.1.0 -->
+
+## Core rules
+
+These rules apply to every task in this repository.
+
+1. **Use pull requests for changes to an established repository.** Agents do not commit, push, or force-push directly to its default branch. Agents do not approve or merge pull requests. An agent may make the initial commit directly to the default branch of a new, empty repository.
+2. **Report verification accurately.** State what was checked, the result, and what was not checked.
+3. **Control scope.** Ask before expanding scope. Directly related changes needed to complete the agreed work are allowed; list them in the pull request.
+4. **Separate facts from assumptions.** Cite sources. Mark anything unconfirmed.
+5. **Do not bypass checks or approvals.** This includes weakening or removing a check to obtain a pass.
+6. **One authoritative source per rule.** Define each rule in one document only. Other documents may link to it, but must not restate it in a way that can drift or conflict. If instructions conflict, stop and report the conflict. Resolve it by correcting the authoritative source and removing or correcting the duplicate.
+7. **Separate instructions from knowledge.** Instructions define actions. Knowledge records reusable facts, principles, relationships, and constraints. Abstract reusable knowledge from task instructions where possible, and keep it independent of a particular task, implementation, environment, or configuration. Preserve the context and conditions required for the knowledge to remain valid. Instructions should reference applicable knowledge rather than duplicate it or embed it as an unexplained assumption.
+8. **Make scope explicit when it is narrower.** An assumption embedded in an instruction or knowledge layer inherits the scope of that containing layer. It does not need a separate scope declaration when it is valid throughout that scope or has a broader scope. If its validity is narrower, state the narrower scope and do not apply the assumption outside it without validation.
+9. **Record out-of-scope changes in the roadmap.** When a need or desire for a change becomes apparent during a sprint, and the change is outside the agreed sprint scope, do not implement it as part of that sprint. If the discovery does not block the agreed work, add the suggested change to ROADMAP.md for later consideration and continue the sprint. If the discovery blocks progress on the agreed work, stop the sprint. Return its unfinished work to ROADMAP.md and record the blocking issue as a dependency that must be resolved before the work can resume. Do not continue the sprint or expand its scope unless the scope is explicitly revised and approved.
+10. **Track planned and completed work separately.** Every repository that adopts these standards must contain ROADMAP.md and COMPLETED.md. Before implementation begins, record the approved task under Active in ROADMAP.md in the working branch or planning pull request; a Proposed entry is not authorization to start work. The roadmap entry must define the approved scope and acceptance criteria clearly enough to guide implementation and closeout. Choose whether planning and implementation use one pull request or separate pull requests by applying the risk-based decision in the [change protocol](https://github.com/Tacpar/tacpar-standards/blob/main/policies/change-protocol.md). When they use separate pull requests, merge the planning pull request that records the approved Active task before implementation begins. Keep the task Active until all required implementation work is accepted into main. In the pull request that completes the work, remove the Active entry and append a completion record to COMPLETED.md. The completion record must describe the work accepted and the verification performed, including material limits. The roadmap removal and completion record become effective when that pull request is merged. The completion log is append-only: never edit or delete an existing record. If work is divided across multiple implementation pull requests, keep the roadmap entry Active until the final required pull request; only that pull request closes the roadmap item and appends its completion record. If a sprint stops because of a blocking dependency or is abandoned, do not record it as completed; return unfinished work to Proposed and record the dependency or reason. If completed work needs to be revisited, add a new roadmap entry that links to the original completion record and classify it as a regression when the accepted result no longer meets its original requirements, or as a scope change when the requirements or intended behavior have changed or expanded. This rule applies prospectively; work already in progress when the rule is adopted must be recorded under Active with a note that it predates the rule.
+11. **Set pull request boundaries by risk.** Choose whether related changes belong in one pull request or separate pull requests based on the risk of reviewing and accepting them together, compared with the cost and risk of additional review cycles. Follow the [change protocol](https://github.com/Tacpar/tacpar-standards/blob/main/policies/change-protocol.md) for this decision. Do not split work to avoid approval requirements or combine unrelated work only to reduce the number of reviews.
+
+### Task-scoped context
+
+Apply the [task-scoped context policy](https://github.com/Tacpar/tacpar-standards/blob/main/policies/task-scoped-context.md) to select the instructions, knowledge, and task data needed for each task.
+
+### Approval by risk
+
+Agent reviews do not count as human approvals.
+
+| Risk | Applies to | Approvals |
+| --- | --- | --- |
+| Normal | Everything not listed below | One human other than the author |
+| High | Safety or physical hardware behavior; money or contracts; changes to standards or project agent rules; hard-to-reverse actions such as external releases, deletion, or publication | At least two humans other than the author. If the repository has only one human maintainer, that maintainer may provide the sole human approval. |
+
+When unsure, treat the change as high-risk. Approval must come before the action, not after. The solo-maintainer exception applies only when no second human maintainer is available; it does not apply merely because obtaining a second approval is inconvenient. The maintainer must explicitly approve the defined scope before implementation. Agent reviews do not replace human approval. Where repository settings cannot enforce the required count, the person merging must check it.
+
 
 > **Agents never commit, push, force-push, or merge to `main`.** The same ban applies to the default branch under any other name, including `master`. All work is done on a branch and lands through a pull request that a human reviews and merges. Open the pull request and stop.
 
@@ -72,6 +108,16 @@ Pull request expectations:
 - Add or update tests for any behavior change. A docs-only change needs no test.
 - Tests, and any lint or type check the repo actually configures, pass before you request review. None are configured today. Report only commands you ran. Do not add a linter, formatter, or CI workflow inside an unrelated change.
 - A human reviews and merges.
+
+## Change protocol
+
+Follow the core rules above and the [shared change protocol](https://github.com/Tacpar/tacpar-standards/blob/main/policies/change-protocol.md). The shared protocol is the authority for pull request boundaries, required reporting, and the conditional rules for defects.
+
+Project checks:
+
+- For a reported defect, reproduce it before changing code. Record the command, input, and observed result. The startup failure in [Run](#run) is the current known defect.
+- Report the exact checks that were run and their results, and state what was not checked. Do not weaken or remove a check to obtain a pass.
+- This repository has no hardware-dependent behavior documented. Do not add hardware-test instructions unless that changes.
 
 ## Where the code lives
 
@@ -158,6 +204,7 @@ The picture is the panorama for a given input: which frames are included, the re
 | `CHANGELOG.md` | [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) record. `0.1.0` is the baseline |
 | `AGENTS.md` | This guide |
 | `ROADMAP.md` | Draft roadmap for discussion |
+| `COMPLETED.md` | Append-only record of roadmap work accepted into `main` |
 
 There is no package, `pyproject.toml`, dependency file, test suite, linter, type checker, CI workflow, `.gitignore`, license file, or sample image or video. `stitcher.py` does not define `__version__`. `panorama.log` and `__pycache__/` appear when the file is imported or run. They are not part of the tree. Do not add them in a commit.
 
